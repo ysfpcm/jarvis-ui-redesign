@@ -203,7 +203,7 @@ const FALLBACK: JarvisResponse = {
 export function resolveResponse(transcript: string): JarvisResponse {
   const t = transcript.toLowerCase()
   // "full status" / "everything okay" => the full home + machine + log report
-  if (/full status|everything (ok|okay|good|alright)|how('s| is) everything|sit ?rep/.test(t))
+  if (/full status|everything(?:['’]s| is)? (?:ok(?:ay)?|good|alright|all right)\b|how('s| is) everything|sit ?rep/.test(t))
     return byIntent("status")
   if (
     /\b(?:cpus?|gpus?|processors?|graphics cards?|video cards?|systems?|computers?|machines?|pcs?|laptops?|desktops?|ram|fans?)\b/.test(t) &&
