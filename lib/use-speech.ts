@@ -42,24 +42,23 @@ export function useSpeech(onFinal: (text: string) => void) {
     recognition.lang = "en-US"
     recognition.continuous = false
     recognition.interimResults = true
+    let finalParts: string[] = []
 
     recognition.onresult = (e) => {
       let interimText = ""
-      let finalText = ""
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const res = e.results[i]
-        if (res.isFinal) finalText += res[0].transcript
+        if (res.isFinal) finalParts.push(res[0].transcript.trim())
         else interimText += res[0].transcript
       }
       setInterim(interimText)
-      if (finalText) {
-        setInterim("")
-        onFinalRef.current(finalText.trim())
-      }
     }
     recognition.onend = () => {
+      const finalText = finalParts.filter(Boolean).join(" ")
+      finalParts = []
       setListening(false)
       setInterim("")
+      if (finalText) onFinalRef.current(finalText)
     }
     recognitionRef.current = recognition
     return () => {
