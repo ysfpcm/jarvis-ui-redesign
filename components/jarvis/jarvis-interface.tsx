@@ -43,7 +43,7 @@ export function JarvisInterface() {
     )
   }, [])
 
-  const { supported, listening, interim, start, stop } = useSpeech(handleCommand)
+  const { supported, listening, interim, error, start, stop } = useSpeech(handleCommand)
   const state: AssistantState = phase === "idle" && listening ? "listening" : phase
 
   const toggleMic = () => {
@@ -130,6 +130,7 @@ export function JarvisInterface() {
           supported={supported}
           listening={listening}
           interim={interim}
+          error={error}
           busy={busy}
           onToggleMic={toggleMic}
           onSubmit={handleCommand}
