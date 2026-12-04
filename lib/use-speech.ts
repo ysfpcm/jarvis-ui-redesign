@@ -27,6 +27,7 @@ export function useSpeech(onFinal: (text: string) => void) {
   const [supported, setSupported] = useState(false)
   const [listening, setListening] = useState(false)
   const [interim, setInterim] = useState("")
+  const [error, setError] = useState("")
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null)
   const onFinalRef = useRef(onFinal)
   onFinalRef.current = onFinal
@@ -53,6 +54,21 @@ export function useSpeech(onFinal: (text: string) => void) {
       }
       setInterim(interimText)
     }
+    recognition.onerror = (event) => {
+      finalParts = []
+      setInterim("")
+      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        setError("Microphone access was denied. Check your browser settings or type a command.")
+      } else if (event.error === "audio-capture") {
+        setError("No microphone was found. Check your device or type a command.")
+      } else if (event.error === "no-speech") {
+        setError("No speech was detected. Try again or type a command.")
+      } else if (event.error === "network") {
+        setError("Voice recognition encountered a network error. Try again or type a command.")
+      } else {
+        setError("Voice recognition failed. Try again or type a command.")
+      }
+    }
     recognition.onend = () => {
       const finalText = finalParts.filter(Boolean).join(" ")
       finalParts = []
@@ -74,10 +90,11 @@ export function useSpeech(onFinal: (text: string) => void) {
     if (!recognitionRef.current) return
     try {
       setInterim("")
+      setError("")
       recognitionRef.current.start()
       setListening(true)
     } catch {
-      /* already started */
+      setError("Could not start voice recognition. Try again or type a command.")
     }
   }, [])
 
@@ -85,5 +102,5 @@ export function useSpeech(onFinal: (text: string) => void) {
     recognitionRef.current?.stop()
   }, [])
 
-  return { supported, listening, interim, start, stop }
+  return { supported, listening, interim, error, start, stop }
 }

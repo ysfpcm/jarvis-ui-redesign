@@ -9,6 +9,7 @@ type VoiceBarProps = {
   supported: boolean
   listening: boolean
   interim: string
+  error: string
   busy: boolean
   onToggleMic: () => void
   onSubmit: (text: string) => void
@@ -18,6 +19,7 @@ export function VoiceBar({
   supported,
   listening,
   interim,
+  error,
   busy,
   onToggleMic,
   onSubmit,
@@ -95,6 +97,11 @@ export function VoiceBar({
           <Send className="h-4 w-4" />
         </button>
       </div>
+      {error && (
+        <p role="alert" className="font-mono text-[10px] tracking-wide text-destructive">
+          {error}
+        </p>
+      )}
       {!supported && (
         <p className="font-mono text-[10px] tracking-wide text-muted-foreground">
           Voice recognition needs Chrome or Edge — typing works everywhere.
