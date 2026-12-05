@@ -209,6 +209,11 @@ export function resolveResponse(transcript: string): JarvisResponse {
     /\b(?:cpus?|gpus?|processors?|graphics cards?|video cards?|systems?|computers?|machines?|pcs?|laptops?|desktops?|ram|fans?)\b/.test(t) &&
     /\b(?:temperatures?|temps?|thermal|hot(?:ter|test)?|cold(?:er|est)?|overheat(?:ing|ed|s)?)\b/.test(t)
   ) return byIntent("status")
+  if (
+    /\bforecast(?:s|ing)?\b/.test(t) &&
+    !/\bweather\b/.test(t) &&
+    /\b(?:markets?|stocks?|invest(?:s|ed|ing|ments?|ors?)?|crypto(?:s|currenc(?:y|ies))?)\b/.test(t)
+  ) return byIntent("market")
   if (/\b(?:weather|temperatures?|forecast(?:s|ing)?|rain(?:s|y|ing|fall|storms?)?|cold(?:er|est)?|hot(?:ter|test)?)\b/.test(t)) return byIntent("weather")
   if (/\b(?:markets?|stocks?|invest(?:s|ed|ing|ments?|ors?)?|pric(?:e[sd]?|ing)|crypto(?:s|currenc(?:y|ies))?|trad(?:e[sd]?|ing|ers?))\b/.test(t)) return byIntent("market")
   if (/news|happening|headline|world/.test(t)) return byIntent("news")
